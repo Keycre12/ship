@@ -221,10 +221,10 @@ public boolean duplicateCheck() {
         try{
             String pass = passwordHasher.hashPassword(passs.getText());
       
-        if (dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status )"
+        if (dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status, sec_ques, sec_ans,p_image )"
                 + "VALUES('" + fname.getText() + "','" + lname.getText() + "',"
         + " '" + email.getText() + "', '" + un.getText() + "', '" + pass + "',"
-        + " '" + type.getSelectedItem() + "', 'Pending')") == 0) {
+        + " '" + type.getSelectedItem() + "','', '', '', 'Pending')") == 0) {
        
 
         } else {

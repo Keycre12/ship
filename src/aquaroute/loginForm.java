@@ -211,7 +211,9 @@ public static boolean loginAcc(String username, String passs ){
     }//GEN-LAST:event_jCheckBox1ActionPerformed
 
     private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6MouseClicked
-        // TODO add your handling code here:
+       registrationForm rf = new registrationForm();
+        rf.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jLabel6MouseClicked
 
     /**

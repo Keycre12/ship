@@ -14,14 +14,17 @@
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/passwordHasher.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/createUserForm.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/createVoyageForm.java</file>
-            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/accDetails.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminAccRecovery.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/accDetails.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/Session.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/UserDashboard.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/userAccRec.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminLogs.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminUsers.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/processBooking.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/dbConnect.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/individualprinting.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/dispVoyage.java</file>
         </group>
     </open-files>
 </project-private>
