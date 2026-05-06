@@ -77,6 +77,7 @@ public static boolean loginAcc(String username, String passs ){
         jLabel5 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         passs = new javax.swing.JPasswordField();
+        jLabel6 = new javax.swing.JLabel();
         jCheckBox1 = new javax.swing.JCheckBox();
         jLabel4 = new javax.swing.JLabel();
 
@@ -102,14 +103,14 @@ public static boolean loginAcc(String username, String passs ){
         getContentPane().add(username, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 200, 204, 45));
 
         jLabel5.setFont(new java.awt.Font("Californian FB", 2, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(204, 255, 255));
-        jLabel5.setText("Click here to Register!");
+        jLabel5.setForeground(new java.awt.Color(255, 51, 51));
+        jLabel5.setText("Forgot password..");
         jLabel5.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel5MouseClicked(evt);
             }
         });
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 460, 210, -1));
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 360, 210, -1));
         jLabel5.getAccessibleContext().setAccessibleName("Click herre to Register!");
 
         jButton1.setBackground(new java.awt.Color(0, 204, 51));
@@ -129,6 +130,16 @@ public static boolean loginAcc(String username, String passs ){
             }
         });
         getContentPane().add(passs, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 310, 200, 50));
+
+        jLabel6.setFont(new java.awt.Font("Californian FB", 2, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(204, 255, 255));
+        jLabel6.setText("Click here to Register!");
+        jLabel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel6MouseClicked(evt);
+            }
+        });
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 460, 210, -1));
 
         jCheckBox1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -178,8 +189,8 @@ public static boolean loginAcc(String username, String passs ){
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jLabel5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel5MouseClicked
-       registrationForm rfm = new registrationForm();
-        rfm.setVisible(true);
+       forgotpass fp = new forgotpass();
+        fp.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jLabel5MouseClicked
 
@@ -198,6 +209,10 @@ public static boolean loginAcc(String username, String passs ){
             passs.setEchoChar('*'); // Hide password
         }
     }//GEN-LAST:event_jCheckBox1ActionPerformed
+
+    private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jLabel6MouseClicked
 
     /**
      * @param args the command line arguments
@@ -219,6 +234,7 @@ public static boolean loginAcc(String username, String passs ){
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPasswordField passs;
     private javax.swing.JTextField username;
     // End of variables declaration//GEN-END:variables

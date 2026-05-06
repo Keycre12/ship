@@ -337,6 +337,9 @@ public class createUserForm extends javax.swing.JFrame {
         uupdate.setText("UPDATE");
         uupdate.setEnabled(false);
         uupdate.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                uupdateMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 uupdateMouseEntered(evt);
             }
@@ -504,11 +507,11 @@ public class createUserForm extends javax.swing.JFrame {
     }//GEN-LAST:event_removeMouseExited
 
     private void removeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeActionPerformed
-//        remove.setEnabled(false);
-//        select.setEnabled(true);
-//        image.setIcon(null);
-//        destination = "";
-//        path = "";
+        remove.setEnabled(false);
+        select.setEnabled(true);
+        image.setIcon(null);
+        destination = "";
+        path = "";
     }//GEN-LAST:event_removeActionPerformed
 
     private void fnameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fnameActionPerformed
@@ -562,10 +565,10 @@ public class createUserForm extends javax.swing.JFrame {
         }
 
         dbConnect dbc = new dbConnect();
-        int rowsInserted = dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status) "
-            + "VALUES('" + fname.getText() + "', '" + lname.getText() + "', "
-            + "'" + email.getText() + "', '" + un.getText() + "', '" + apass + "', "
-            + "'" + type.getSelectedItem() + "', 'Pending')");
+        int rowsInserted = dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status, sec_ques, sec_ans, p_image) "
+    + "VALUES('" + fname.getText() + "', '" + lname.getText() + "', "
+    + "'" + email.getText() + "', '" + un.getText() + "', '" + apass + "', "
+    + "'" + type.getSelectedItem() + "', '" + us.getSelectedItem() + "', '', '', '" + destination + "')");
 
         if (rowsInserted > 0) {
             try {
@@ -594,49 +597,41 @@ public class createUserForm extends javax.swing.JFrame {
     }//GEN-LAST:event_uupdateMouseExited
 
     private void uupdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uupdateActionPerformed
-if (fname.getText().isEmpty()
-    || lname.getText().isEmpty()
-    || email.getText().isEmpty()
-    || un.getText().isEmpty()
-    || passs.getText().isEmpty()) {
+        if (fname.getText().isEmpty()
+            || lname.getText().isEmpty()
+            || email.getText().isEmpty()
+            || un.getText().isEmpty()
+            || passs.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "All fields are required");
+            return;
+        } else if (updateCheck()) {
+            System.out.println("Duplicate Exist");
+            return;
+        } else {
+            dbConnect dbc = new dbConnect();
 
-    JOptionPane.showMessageDialog(null, "All fields are required");
-    return;
-
-} else if (updateCheck()) {
-
-    System.out.println("Duplicate Exist");
-    return;
-
-} else {
-
-    dbConnect dbc = new dbConnect();
-
-    dbc.updateData("UPDATE users SET p_name = '" + fname.getText() + "', p_lname = '" + lname.getText() + "', "
+            dbc.updateData("UPDATE users SET p_name = '" + fname.getText() + "', p_lname = '" + lname.getText() + "', "
         + "p_email = '" + email.getText() + "', p_username = '" + un.getText() + "', "
         + "p_pass = '" + passs.getText() + "', p_type = '" + type.getSelectedItem() + "', "
-        + "p_status = '" + us.getSelectedItem() + "' WHERE p_id = '" + uid.getText() + "'");
+        + "p_status = '" + us.getSelectedItem() + "', p_image = '" + destination + "' WHERE p_id = '" + uid.getText() + "'");
 
-    // IMAGE RELATED (COMMENTED OUT)
-    /*
-    if(destination.isEmpty()){
-        File existingFile = new File(oldpath);
-        if(existingFile.exists())
-        {
-            existingFile.delete();
+            if(destination.isEmpty()){
+                File existingFile = new File(oldpath);
+                if(existingFile.exists())
+                {
+                    existingFile.delete();
+                }
+            }else{
+                if(!(oldpath.equals(destination)))
+                {
+                    imageUpdater(oldpath,destination);
+                }
+            }
+            adminUsers adu = new adminUsers();
+            adu.setVisible(true);
+            this.dispose();
         }
-    }else{
-        if(!(oldpath.equals(destination)))
-        {
-            imageUpdater(oldpath,destination);
-        }
-    }
-    */
 
-    adminUsers adu = new adminUsers();
-    adu.setVisible(true);
-    this.dispose();
-}
     }//GEN-LAST:event_uupdateActionPerformed
 
     private void udelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_udelMouseEntered
@@ -696,6 +691,10 @@ if (fname.getText().isEmpty()
     private void uidKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_uidKeyReleased
         // TODO add your handling code here:
     }//GEN-LAST:event_uidKeyReleased
+
+    private void uupdateMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_uupdateMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_uupdateMouseClicked
 
     /**
      * @param args the command line arguments

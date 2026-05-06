@@ -1,12 +1,59 @@
 
 package admin;
 
+import config.Session;
+import config.dbConnect;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.Date;
+import javax.swing.JOptionPane;
+
 
 public class adminAccRecovery extends javax.swing.JFrame {
 
 
     public adminAccRecovery() {
         initComponents();
+    }
+    
+    public void logEvent(int userId, String username, String action) 
+    {
+        dbConnect dbc = new dbConnect();
+        Connection con = dbc.getConnection();
+        PreparedStatement pstmt = null;
+        Timestamp time = new Timestamp(new Date().getTime());
+
+        try 
+        {
+            String sql = "INSERT INTO logs (p_id, p_username, log_action, log_time) "
+                    + "VALUES ('" + userId + "', '" + username + "', '" + action + "', '" + time + "')";
+            pstmt = con.prepareStatement(sql);
+
+            pstmt.executeUpdate();
+            System.out.println("Login Log recorded successfully.");
+        } catch (SQLException e) 
+        {
+            JOptionPane.showMessageDialog(null, "Error recording log: " + e.getMessage());
+        } finally //This is a database closer
+        {
+            try 
+            {
+                if (pstmt != null) 
+                {
+                    pstmt.close();
+                }
+                if (con != null) 
+                {
+                    con.close();
+                }
+            } catch (SQLException e) 
+            {
+                JOptionPane.showMessageDialog(null, "Error closing resources: " + e.getMessage());
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -27,6 +74,12 @@ public class adminAccRecovery extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        ans.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ansActionPerformed(evt);
+            }
+        });
         getContentPane().add(ans, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 330, 350, 30));
 
         jLabel13.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -96,133 +149,60 @@ public class adminAccRecovery extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void confirmMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_confirmMouseClicked
-        //        dbConnect dbc = new dbConnect();
-        //        Session ses = Session.getInstance();
-        //        String secQuestion = secq.getSelectedItem().toString();
-        //        String secAnswer = ans.getText();
-        //        dbConnect connector = new dbConnect();
-        //        int userId = 0;
-        //        String uname2 = null;
-        //
-        //        if(secAnswer.isEmpty())
-        //        {
-            //            JOptionPane.showMessageDialog(null, "Please Fill All Boxes");
-            //        }else
-        //        {
-            //            System.out.println("1");
-            //
-            //            //            dbc.updateData("UPDATE tbl_accounts SET security_question = '" + secQuestion + "', security_answer='" + secAnswer + "' WHERE u_id = '" + sess.getUid() + "'");
-            //
-            //            System.out.println("2");
-            //            System.out.println(""+ses.getUid());
-            //            System.out.println(""+secQuestion);
-            //            System.out.println(""+secAnswer);
-            //
-            //try {
-                //    String query = "UPDATE users SET sec_ques = ?, sec_ans = ? WHERE u_id = ?";
-                //    PreparedStatement pstmt2 = connector.getConnection().prepareStatement(query);
-                //    pstmt2.setString(1, secQuestion);
-                //    pstmt2.setString(2, secAnswer);
-                //    pstmt2.setInt(3, ses.getUid());
-                //    int rowsAffected = pstmt2.executeUpdate();
-                //    pstmt2.close();
-                //
-                //    if (rowsAffected > 0) {
-                    //        System.out.println("Update successful.");
-                    //    } else {
-                    //        System.out.println("No rows updated.");
-                    //    }
-                //
-                //    // Insert into forgotpass table
-                //    String insertQuery = "INSERT INTO forgotpass (u_id, fps_ques, fps_ans) VALUES (?, ?, ?)";
-                //    PreparedStatement insertStmt = connector.getConnection().prepareStatement(insertQuery);
-                //    insertStmt.setInt(1, ses.getUid());
-                //    insertStmt.setString(2, secQuestion);
-                //    insertStmt.setString(3, secAnswer);
-                //    insertStmt.executeUpdate();
-                //    insertStmt.close();
-                //
-                //    String query2 = "SELECT * FROM users WHERE u_id = ?";
-                //    PreparedStatement pstmt = connector.getConnection().prepareStatement(query2);
-                //    pstmt.setInt(1, ses.getUid());
-                //    ResultSet resultSet = pstmt.executeQuery();
-                //
-                //    if (resultSet.next()) {
-                    //        userId = resultSet.getInt("u_id");
-                    //        uname2 = resultSet.getString("u_un");
-                    //    }
-                //
-                //    pstmt.close();
-                //    resultSet.close();
-                //} catch (SQLException ex) {
-                //    System.out.println("SQL Exception: " + ex);
-                //}
-            //
-            //
-            //            logEvent(userId, uname2, "User Changed Their Details");
-            //
-            //            adminDashboard ed = new adminDashboard();
-            //            ed.setVisible(true);
-            //            this.dispose();
-            //        }
+    dbConnect dbc = new dbConnect();
+    Session ses = Session.getInstance();
 
-    //        dbConnect dbc = new dbConnect();
-    //        Session ses = Session.getInstance();
-    //        String secQues = secq.getSelectedItem().toString();
-    //        String secAns = ans.getText();
-    //        dbConnect connector = new dbConnect();
-    //        int userId = 0;
-    //        String uname2 = null;
-    //
-    //        if(secAns.isEmpty())
-    //        {
-    //            JOptionPane.showMessageDialog(null, "Please Fill All Boxes");
-    //        }else
-    //        {
-    //            System.out.println("1");
-    //
-    //            //            dbc.updateData("UPDATE tbl_accounts SET security_question = '" + secQuestion + "', security_answer='" + secAnswer + "' WHERE u_id = '" + sess.getUid() + "'");
-    //
-    //            System.out.println("2");
-    //            System.out.println(""+ses.getUid());
-    //            System.out.println(""+secQues);
-    //            System.out.println(""+secAns);
-    //
-    //            try
-    //            {
-    //                String query = "UPDATE users SET sec_ques = ?, sec_ans = ? WHERE u_id = ?";
-    //                PreparedStatement pstmt2 = connector.getConnection().prepareStatement(query);
-    //                pstmt2.setString(1, secQues);
-    //                pstmt2.setString(2, secAns);
-    //                pstmt2.setInt(3, ses.getUid());
-    //
-    //                int rowsAffected = pstmt2.executeUpdate(); // Executes the update query
-    //                if (rowsAffected > 0) {
-    //                    System.out.println("Update successful.");
-    //                } else {
-    //                    System.out.println("No rows updated.");
-    //                }
-    //
-    //                String query2 = "SELECT * FROM users WHERE u_id = '" + ses.getUid() + "'";
-    //                PreparedStatement pstmt = connector.getConnection().prepareStatement(query2);
-    //
-    //                ResultSet resultSet = pstmt.executeQuery();
-    //
-    //                if (resultSet.next()) {
-    //                    userId = resultSet.getInt("u_id");   // Update the outer `userId` correctly
-    //                    uname2 = resultSet.getString("u_un");
-    //                }
-    //            } catch (SQLException ex) {
-    //                System.out.println("SQL Exception: " + ex);
-    //            }
-    //
-    //            logEvent(userId, uname2, "User Changed Their Details");
-    //
-    //            adminDashboard ed = new adminDashboard();
-    //            ed.setVisible(true);
-    //            this.dispose();
-    //        }
+    String secQues = secq.getSelectedItem().toString();
+    String secAns = ans.getText();
 
+    dbConnect connector = new dbConnect();
+    int userId = 0;
+    String uname2 = null;
+
+    if(secAns.isEmpty()) {
+        JOptionPane.showMessageDialog(null, "Please Fill All Boxes");
+    } else {
+
+        System.out.println("1");
+        System.out.println("" + ses.getUid());
+        System.out.println("" + secQues);
+        System.out.println("" + secAns);
+
+        try {
+            String query = "UPDATE users SET sec_ques = ?, sec_ans = ? WHERE p_id = ?";
+            PreparedStatement pstmt2 = connector.getConnection().prepareStatement(query);
+            pstmt2.setString(1, secQues); 
+            pstmt2.setString(2, secAns);    
+            pstmt2.setInt(3, ses.getUid());   
+
+            int rowsAffected = pstmt2.executeUpdate();
+
+            if (rowsAffected > 0) {
+                System.out.println("Update successful.");
+            } else {
+                System.out.println("No rows updated.");
+            }
+
+            String query2 = "SELECT * FROM users WHERE p_id = '" + ses.getUid() + "'";
+            PreparedStatement pstmt = connector.getConnection().prepareStatement(query2);
+
+            ResultSet resultSet = pstmt.executeQuery();
+
+            if (resultSet.next()) {
+                userId = resultSet.getInt("p_id");
+                uname2 = resultSet.getString("p_username");
+            }
+
+        } catch (SQLException ex) {
+            System.out.println("SQL Exception: " + ex);
+        }
+
+        logEvent(userId, uname2, "User Changed Their Details");
+
+        adminDashboard ed = new adminDashboard();
+        ed.setVisible(true);
+        this.dispose();
+    }
     }//GEN-LAST:event_confirmMouseClicked
 
     private void confirmMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_confirmMouseEntered
@@ -232,6 +212,10 @@ public class adminAccRecovery extends javax.swing.JFrame {
     private void confirmMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_confirmMouseExited
         //        confirm.setBackground(d);
     }//GEN-LAST:event_confirmMouseExited
+
+    private void ansActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ansActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ansActionPerformed
 
     /**
      * @param args the command line arguments
@@ -273,7 +257,7 @@ public class adminAccRecovery extends javax.swing.JFrame {
     private javax.swing.JLabel accid;
     private javax.swing.JLabel acclname;
     private javax.swing.JLabel acctype;
-    private javax.swing.JTextField ans;
+    public javax.swing.JTextField ans;
     private javax.swing.JLabel background;
     private javax.swing.JPanel confirm;
     private javax.swing.JLabel jLabel11;

@@ -1,8 +1,16 @@
 
 package user;
 
+import config.Session;
+import config.dbConnect;
+import config.passwordHasher;
+import java.security.NoSuchAlgorithmException;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javax.swing.JOptionPane;
 
 
 public class changePass extends javax.swing.JFrame {
@@ -40,6 +48,11 @@ public class changePass extends javax.swing.JFrame {
         background = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+        });
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 490, 120, 110));
 
@@ -79,7 +92,7 @@ public class changePass extends javax.swing.JFrame {
         jLabel9.setText("Enter New Pass:");
         getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 200, 260, 30));
 
-        back.setBackground(new java.awt.Color(102, 102, 102));
+        back.setBackground(new java.awt.Color(0, 153, 255));
         back.setBorder(javax.swing.BorderFactory.createMatteBorder(4, 4, 4, 4, new java.awt.Color(0, 0, 0)));
         back.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -114,6 +127,7 @@ public class changePass extends javax.swing.JFrame {
         });
         saved.setLayout(null);
 
+        jLabel11.setBackground(new java.awt.Color(0, 153, 255));
         jLabel11.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("SAVED");
@@ -229,59 +243,59 @@ public class changePass extends javax.swing.JFrame {
     }//GEN-LAST:event_backMouseExited
 
     private void jLabel11MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel11MouseClicked
-//        try {
-//            dbConnect dbc = new dbConnect();
-//            Session ses = Session.getInstance();
-//
-//            String query = "SELECT * FROM users WHERE u_id = ?";
-//            PreparedStatement pst = dbc.getConnection().prepareStatement(query);
-//            pst.setInt(1, ses.getUid());
-//            ResultSet rs = pst.executeQuery();
-//
-//            if (rs.next()) {
-//                String oldps = rs.getString("u_pass");  // Stored hashed password
-//                String oldhash = passwordHasher.hashPassword(oldpas.getText().trim());
-//
-//                if (oldps.equals(oldhash)) {
-//                    String npass = newpas.getText().trim();
-//                    String cpass = conpas.getText().trim();
-//
-//                    // Prevent reusing the old password
-//                    String hashedNPass = passwordHasher.hashPassword(npass);
-//                    if (oldps.equals(hashedNPass)) {
-//                        JOptionPane.showMessageDialog(null, "New password cannot be the same as the old password!", "Error", JOptionPane.ERROR_MESSAGE);
-//                        return;
-//                    }
-//
-//                    if (!npass.equals(cpass)) {
-//                        JOptionPane.showMessageDialog(null, "New password and Confirm password do not match!", "Error", JOptionPane.ERROR_MESSAGE);
-//                        return;
-//                    }
-//
-//                    String updateQuery = "UPDATE users SET u_pass = ? WHERE u_id = ?";
-//                    PreparedStatement updateData = dbc.getConnection().prepareStatement(updateQuery);
-//                    updateData.setString(1, hashedNPass);
-//                    updateData.setInt(2, ses.getUid());
-//
-//                    int rowsUpdated = updateData.executeUpdate();
-//                    if (rowsUpdated > 0) {
-//                        //                        loginForm lg = new loginForm();
-//                        //                        lg.setVisible(true);
-//                        //                        this.dispose();
-//                        UserDashboard adb = new UserDashboard();
-//                        adb.setVisible(true);
+  try {
+            dbConnect dbc = new dbConnect();
+            Session ses = Session.getInstance();
+
+            String query = "SELECT * FROM users WHERE p_id = ?";
+            PreparedStatement pst = dbc.getConnection().prepareStatement(query);
+            pst.setInt(1, ses.getUid());
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+                String oldps = rs.getString("p_pass");  // Stored hashed password
+                String oldhash = passwordHasher.hashPassword(oldpas.getText().trim());
+
+                if (oldps.equals(oldhash)) {
+                    String npass = newpas.getText().trim();
+                    String cpass = conpas.getText().trim();
+
+                    // Prevent reusing the old password
+                    String hashedNPass = passwordHasher.hashPassword(npass);
+                    if (oldps.equals(hashedNPass)) {
+                        JOptionPane.showMessageDialog(null, "New password cannot be the same as the old password!", "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    if (!npass.equals(cpass)) {
+                        JOptionPane.showMessageDialog(null, "New password and Confirm password do not match!", "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    String updateQuery = "UPDATE users SET p_pass = ? WHERE p_id = ?";
+                    PreparedStatement updateData = dbc.getConnection().prepareStatement(updateQuery);
+                    updateData.setString(1, hashedNPass);
+                    updateData.setInt(2, ses.getUid());
+
+                    int rowsUpdated = updateData.executeUpdate();
+                    if (rowsUpdated > 0) {
+//                        loginForm lg = new loginForm();
+//                        lg.setVisible(true);
 //                        this.dispose();
-//                    } else {
-//                        JOptionPane.showMessageDialog(null, "Error updating password!", "Error", JOptionPane.ERROR_MESSAGE);
-//                    }
-//                } else {
-//                    JOptionPane.showMessageDialog(null, "Old Password is Incorrect!", "Error", JOptionPane.ERROR_MESSAGE);
-//                }
-//            }
-//        } catch (SQLException | NoSuchAlgorithmException ex) {
-//            System.out.println("Error: " + ex.getMessage());
-//            JOptionPane.showMessageDialog(null, "An error occurred while updating password!", "Error", JOptionPane.ERROR_MESSAGE);
-//        }
+                            accDetails adb = new accDetails();
+                            adb.setVisible(true);
+                            this.dispose();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Error updating password!", "Error", JOptionPane.ERROR_MESSAGE);
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(null, "Old Password is Incorrect!", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (SQLException | NoSuchAlgorithmException ex) {
+            System.out.println("Error: " + ex.getMessage());
+            JOptionPane.showMessageDialog(null, "An error occurred while updating password!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jLabel11MouseClicked
 
     private void savedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_savedMouseEntered
@@ -337,6 +351,14 @@ public class changePass extends javax.swing.JFrame {
             npslab.setText(null);
         }
     }//GEN-LAST:event_newpasKeyReleased
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        Session ses = Session.getInstance();
+        uid.setText(""+ses.getUid());
+        f_name.setText(""+ses.getFname());
+        l_name.setText(""+ses.getLname());
+        
+    }//GEN-LAST:event_formWindowActivated
 
     /**
      * @param args the command line arguments

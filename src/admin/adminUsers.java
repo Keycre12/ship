@@ -4,9 +4,12 @@ package admin;
 import config.Session;
 import config.dbConnect;
 import java.awt.Color;
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.Date;
 import javax.swing.JOptionPane;
 import javax.swing.table.TableModel;
 import net.proteanit.sql.DbUtils;
@@ -39,6 +42,37 @@ public class adminUsers extends javax.swing.JFrame {
         }
 
     }
+        
+           public void logEvent(int userId, String username, String action) 
+{
+    dbConnect dbc = new dbConnect();
+    Connection con = dbc.getConnection();
+    PreparedStatement pstmt = null;
+    Timestamp time = new Timestamp(new Date().getTime());
+
+    try {
+        String sql = "INSERT INTO logs (p_id, p_username, log_action, log_time) "
+                + "VALUES ('" + userId + "', '" + username + "', '" + action  + "', '" + time + "')";
+        pstmt = con.prepareStatement(sql);
+
+        pstmt.executeUpdate();
+        System.out.println("Log in log recorded successfully.");
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Error recording log: " + e.getMessage());
+    } finally {
+        try {
+            if (pstmt != null) {
+                pstmt.close();
+            }
+            if (con != null) {
+                con.close();
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error closing resources: " + e.getMessage());
+        }
+    }
+}
+
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -56,6 +90,7 @@ public class adminUsers extends javax.swing.JFrame {
         jLabel12 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         accid = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
         background = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -162,6 +197,15 @@ public class adminUsers extends javax.swing.JFrame {
         accid.setText("ID");
         getContentPane().add(accid, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 540, 90, 30));
 
+        jButton1.setFont(new java.awt.Font("Arial", 2, 24)); // NOI18N
+        jButton1.setText("PRINT");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 360, -1, -1));
+
         background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/apbgog.jpg"))); // NOI18N
         getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 920, 610));
 
@@ -204,43 +248,38 @@ if (rowIndex < 0) {
             crf.uid.setText("" + rs.getInt("p_id"));
             crf.fname.setText("" + rs.getString("p_name"));
             crf.lname.setText("" + rs.getString("p_lname"));
-            // crf.phone.setText("" + rs.getString("u_contact")); // removed
             crf.email.setText("" + rs.getString("p_email"));
             crf.un.setText("" + rs.getString("p_username"));
             crf.passs.setText("" + rs.getString("p_pass"));
             crf.type.setSelectedItem("" + rs.getString("p_type"));
             crf.us.setSelectedItem("" + rs.getString("p_status"));
-
-            // IMAGE RELATED (COMMENTED OUT)
-            // crf.image.setIcon(crf.ResizeImage(rs.getString("u_image"), null, crf.image));
-            // crf.oldpath = rs.getString("u_image");
-            // crf.path = rs.getString("u_image");
-            // crf.destination = rs.getString("u_image");
-
-            crf.uadd.setEnabled(false);
-            crf.uupdate.setEnabled(true);
-            crf.passs.setEnabled(false);
-            crf.setVisible(true);
-
-            // IMAGE BUTTON LOGIC (COMMENTED OUT)
-            /*
-            if(rs.getString("u_image").isEmpty())
-            {
-                crf.select.setEnabled(true);
-                crf.remove.setEnabled(false);
-            } else {
-                crf.select.setEnabled(false);
-                crf.remove.setEnabled(true);
+               crf.image.setIcon(crf.ResizeImage(rs.getString("p_image"), null, crf.image));
+                crf.oldpath = rs.getString("P_image");
+                crf.path = rs.getString("P_image");
+                crf.destination = rs.getString("P_image");
+                crf.uadd.setEnabled(false);
+                crf.uupdate.setEnabled(true);
+                crf.passs.setEnabled(false);
+                crf.setVisible(true);
+                
+                if(rs.getString("p_image").isEmpty())
+                    {
+                        crf.select.setEnabled(true);
+                        crf.remove.setEnabled(false);
+                    }else
+                    {
+                        crf.select.setEnabled(false);
+                        crf.remove.setEnabled(true);
+                    }
+                this.dispose();
             }
-            */
-
-            this.dispose();
+        } catch (SQLException ex) {
+            System.out.println("" + ex);
         }
-
-    } catch (SQLException ex) {
-        System.out.println("" + ex);
     }
-}
+
+    
+    
     }//GEN-LAST:event_p_editMouseClicked
 
     private void p_editMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_p_editMouseEntered
@@ -252,90 +291,56 @@ if (rowIndex < 0) {
     }//GEN-LAST:event_p_editMouseExited
 
     private void p_deleteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_p_deleteMouseClicked
-        dbConnect dbc = new dbConnect();
-        Session ses = Session.getInstance();
-        dbConnect connector = new dbConnect();
-        String uname = null;
+    dbConnect dbc = new dbConnect();
+    Session ses = Session.getInstance();
+    dbConnect connector = new dbConnect();
+    String uname = null;
 
-        int selectedRow = users_tbl.getSelectedRow();
+    int selectedRow = users_tbl.getSelectedRow();
 
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(this, "Please select a user to delete.");
-            return;
-        }
+    if (selectedRow == -1) {
+        JOptionPane.showMessageDialog(this, "Please select a user to delete.");
+        return;
+    }
 
-        int userId = Integer.parseInt(users_tbl.getValueAt(selectedRow, 0).toString());
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this user?", "Confirm Deletion", JOptionPane.YES_NO_OPTION);
+    int userId = Integer.parseInt(users_tbl.getValueAt(selectedRow, 0).toString());
+    int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this user?", "Confirm Deletion", JOptionPane.YES_NO_OPTION);
 
-        if (confirm == JOptionPane.YES_OPTION) {
-            try {
-                String query = "SELECT * FROM users WHERE p_id = ?";
-                PreparedStatement pstmt = connector.getConnection().prepareStatement(query);
-                pstmt.setInt(1, userId);
-                ResultSet rs = pstmt.executeQuery();
+    if (confirm == JOptionPane.YES_OPTION) {
+        try {
+            String query = "SELECT * FROM users WHERE p_id = ?";
+            PreparedStatement pstmt = connector.getConnection().prepareStatement(query);
+            pstmt.setInt(1, userId);
+            ResultSet rs = pstmt.executeQuery();
 
-                if (rs.next()) {
-                    uname = rs.getString("p_username");
+            if (rs.next()) {
+                uname = rs.getString("p_username");
 
-                    // Proceed to delete
-                    String deleteQuery = "DELETE FROM users WHERE p_id = ?";
-                    PreparedStatement deleteStmt = connector.getConnection().prepareStatement(deleteQuery);
-                    deleteStmt.setInt(1, userId);
-                    int rowsAffected = deleteStmt.executeUpdate();
+                // Proceed to delete
+                String deleteQuery = "DELETE FROM users WHERE p_id = ?";
+                PreparedStatement deleteStmt = connector.getConnection().prepareStatement(deleteQuery);
+                deleteStmt.setInt(1, userId);
+                int rowsAffected = deleteStmt.executeUpdate();
 
-                    if (rowsAffected > 0) {
-                        JOptionPane.showMessageDialog(this, "User deleted successfully.");
-                        displayData(); 
-                    } else {
-                        JOptionPane.showMessageDialog(this, "Deletion failed. No rows affected.");
-                    }
-
-                    deleteStmt.close();
+                if (rowsAffected > 0) {
+                    JOptionPane.showMessageDialog(this, "User deleted successfully.");
+                    displayData(); 
+                } else {
+                    JOptionPane.showMessageDialog(this, "Deletion failed. No rows affected.");
                 }
 
-                rs.close();
-                pstmt.close();
-
-            } catch (SQLException ex) {
-                System.out.println("SQL Exception: " + ex);
-                JOptionPane.showMessageDialog(this, "An error occurred while deleting the user.");
+                deleteStmt.close();
             }
+
+            rs.close();
+            pstmt.close();
+
+        } catch (SQLException ex) {
+            System.out.println("SQL Exception: " + ex);
+            JOptionPane.showMessageDialog(this, "An error occurred while deleting the user.");
         }
-//        public void logEvent(int userId, String username, String action)
-//        {
-//            dbConnect dbc = new dbConnect();
-//            Connection con = dbc.getConnection();
-//            PreparedStatement pstmt = null;
-//            Timestamp time = new Timestamp(new Date().getTime());
-//
-//            try
-//            {
-//                String sql = "INSERT INTO logs (u_id, u_un, log_action, log_time) "
-//                + "VALUES ('" + userId + "', '" + username + "', '" + action + "', '" + time + "')";
-//                pstmt = con.prepareStatement(sql);
-//
-//                pstmt.executeUpdate();
-//                System.out.println("Login Log recorded successfully.");
-//            } catch (SQLException e)
-//            {
-//                JOptionPane.showMessageDialog(null, "Error recording log: " + e.getMessage());
-//            } finally //This is a database closer
-//            {
-//                try
-//                {
-//                    if (pstmt != null)
-//                    {
-//                        pstmt.close();
-//                    }
-//                    if (con != null)
-//                    {
-//                        con.close();
-//                    }
-//                } catch (SQLException e)
-//                {
-//                    JOptionPane.showMessageDialog(null, "Error closing resources: " + e.getMessage());
-//                }
-//            }
+    }
+
     }//GEN-LAST:event_p_deleteMouseClicked
 
     private void p_deleteMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_p_deleteMouseEntered
@@ -355,6 +360,35 @@ if (rowIndex < 0) {
         
 
     }//GEN-LAST:event_formWindowActivated
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    int rowIndex = users_tbl.getSelectedRow();
+
+    if (rowIndex < 0) {
+        JOptionPane.showMessageDialog(null, "Please Select an Item");
+    } else {
+        try {
+            dbConnect dbc = new dbConnect();
+            TableModel tbl = users_tbl.getModel();
+            ResultSet rs = dbc.getData("SELECT * FROM users WHERE p_id = '" + tbl.getValueAt(rowIndex, 0) + "'");
+            if (rs.next()) {
+                individualprinting ipt = new individualprinting();
+                ipt.idp.setText(""+rs.getInt("p_id"));
+                ipt.fnp.setText("" + rs.getString("p_name"));
+                ipt.lnp.setText("" + rs.getString("p_lname"));
+                ipt.emailp.setText("" + rs.getString("p_email"));
+                ipt.unp.setText("" + rs.getString("p_username"));
+                ipt.acctp.setText(""+rs.getString("p_type")); 
+                ipt.stp.setText(""+rs.getString("p_status")); 
+                ipt.image.setIcon(ipt.ResizeImage(rs.getString("p_image"), null, ipt.image));
+                ipt.setVisible(true);
+                this.dispose();
+            }
+        } catch (SQLException ex) {
+            System.out.println("" + ex);
+        }
+    }
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -395,6 +429,7 @@ if (rowIndex < 0) {
     private javax.swing.JLabel accid;
     private javax.swing.JLabel background;
     private javax.swing.JLabel f_name;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
