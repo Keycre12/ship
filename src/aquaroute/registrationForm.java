@@ -16,18 +16,20 @@ public class registrationForm extends javax.swing.JFrame {
         initComponents();
     }
     
-    public static String p_email, p_username;
+   public static String p_email, p_un;
 
 public boolean duplicateCheck() {
     dbConnect dbc = new dbConnect();
+    
     try {
-        String query = "SELECT * FROM users WHERE p_username = '" + un.getText() 
-                     + "' OR p_email = '" + email.getText() + "'";
+        String query = "SELECT * FROM users WHERE p_username = '" 
+                + un.getText() + "' OR p_email = '" 
+                + email.getText() + "'";
         
         ResultSet resultSet = dbc.getData(query);
-        
+
         if (resultSet.next()) {
-            
+
             if (resultSet.getString("p_email").equals(email.getText())) {
                 JOptionPane.showMessageDialog(null, "Email is already used!");
                 email.setText("");  // Clear email field
@@ -45,7 +47,7 @@ public boolean duplicateCheck() {
         System.out.println("SQL Error: " + ex);
     }
 
-    return false;  // No duplicate found
+    return false; // No duplicate found
 }
 
     @SuppressWarnings("unchecked")
@@ -118,6 +120,11 @@ public boolean duplicateCheck() {
         getContentPane().add(passs, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 330, 260, 40));
 
         type.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Staff", "Passenger" }));
+        type.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                typeActionPerformed(evt);
+            }
+        });
         getContentPane().add(type, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 410, 260, 40));
 
         jButton1.setBackground(new java.awt.Color(102, 255, 255));
@@ -164,87 +171,80 @@ public boolean duplicateCheck() {
     }//GEN-LAST:event_emailActionPerformed
 
     private void registrationbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrationbtnActionPerformed
-//            if (fname.getText().isEmpty() 
+// if (fname.getText().isEmpty() 
 //        || lname.getText().isEmpty() 
 //        || email.getText().isEmpty() 
 //        || un.getText().isEmpty() 
 //        || passs.getText().isEmpty()) {
+//        
+//    JOptionPane.showMessageDialog(null, "All fields are required");
+//    return;
 //
-//        JOptionPane.showMessageDialog(null, "All fields are required");
-//        return;
+//} else if (duplicateCheck()) {
+//    System.out.println("Duplicate Exist");
+//    return;
 //
-//    } else if (duplicateCheck()) {
+//} else {
+//    dbConnect dbc = new dbConnect();
+//    try {
+//        String pass = passwordHasher.hashPassword(passs.getText());
 //
-//        System.out.println("Duplicate Exist");
-//        return;
+//        if (!dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status )"
+//        + "VALUES('" + fname.getText() + "','" + lname.getText() + "',"
+//        + " '" + email.getText() + "', '" + un.getText() + "', '" + passs + "',"
+//        + " '" + type.getSelectedItem() + "', 'Pending')")) {
 //
-//    } else {
-//
-//        dbConnect dbc = new dbConnect();
-//
-//        try {
-//            String pass = passwordHasher.hashPassword(passs.getText());
-//
-//            if (dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status) "
-//                    + "VALUES('" + fname.getText() + "', '"
-//                    + lname.getText() + "', '"
-//                    + email.getText() + "', '"
-//                    + un.getText() + "', '"
-//                    + pass + "', '"
-//                    + type.getSelectedItem() + "', "
-//                     + "'Pending')")) { 
-//
-//        } else {
-//            JOptionPane.showMessageDialog(null, "Registered Successfully!");
-//            loginForm lfr = new loginForm();
-//            lfr.setVisible(true);
-//            this.dispose();
-//        }
+//} else {
+//    JOptionPane.showMessageDialog(null, "Registered Successfully!");
+//    loginForm lfr = new loginForm();
+//    lfr.setVisible(true);
+//    this.dispose();
+//}
 //
 //    } catch (NoSuchAlgorithmException ex) {
 //        System.out.println("" + ex);
 //    }
 //}
 
-// Inside your Register/Save button action listener
-if (fname.getText().isEmpty() 
-    || lname.getText().isEmpty() 
-    || email.getText().isEmpty() 
-    || un.getText().isEmpty() 
-    || passs.getText().isEmpty()) {
-    
-    JOptionPane.showMessageDialog(null, "All fields are required");
-    return;
-} else if (duplicateCheck()) {
-    // duplicateCheck already handles its own JOptionPanes
-    System.out.println("Duplicate Exist");
-    return;
-} else {
-    dbConnect dbc = new dbConnect();
-    try {
-        // 1. Hash the password first
-        String pass = passwordHasher.hashPassword(passs.getText());
+    if (fname.getText().isEmpty() 
+        || lname.getText().isEmpty() 
+        || email.getText().isEmpty() 
+        || un.getText().isEmpty() 
+        || passs.getText().isEmpty()) {
+        JOptionPane.showMessageDialog(null, "All fields are required");
+        return;
+    } else if (duplicateCheck()) {
+        System.out.println("Duplicate Exist");
+         return;
+    } else {
+        dbConnect dbc = new dbConnect();
+        try{
+            String pass = passwordHasher.hashPassword(passs.getText());
+      
+        if (dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status )"
+                + "VALUES('" + fname.getText() + "','" + lname.getText() + "',"
+        + " '" + email.getText() + "', '" + un.getText() + "', '" + pass + "',"
+        + " '" + type.getSelectedItem() + "', 'Pending')") == 0) {
+       
 
-        // 2. Execute the insert. 
-        // Note: We use 'pass' (the hashed string) instead of 'passs' (the object)
-        boolean isInserted = dbc.insertData("INSERT INTO users (p_name, p_lname, p_email, p_username, p_pass, p_type, p_status ) "
-                + "VALUES('" + fname.getText() + "','" + lname.getText() + "', '" + email.getText() + "', "
-                + "'" + un.getText() + "', '" + pass + "', '" + type.getSelectedItem() + "', 'Pending')");
-
-        if (isInserted) {
+        } else {
             JOptionPane.showMessageDialog(null, "Registered Successfully!");
             loginForm lfr = new loginForm();
             lfr.setVisible(true);
             this.dispose();
-        } else {
-            JOptionPane.showMessageDialog(null, "Registration Failed. Please check your database connection.");
         } 
-
-    } catch (NoSuchAlgorithmException ex) {
-        System.out.println("Hashing Error: " + ex);
-    }
+        }catch(NoSuchAlgorithmException ex){
+            System.out.println(""+ex);
+        }
+            
 }
+ 
+ 
     }//GEN-LAST:event_registrationbtnActionPerformed
+
+    private void typeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_typeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_typeActionPerformed
 
     /**
      * @param args the command line arguments

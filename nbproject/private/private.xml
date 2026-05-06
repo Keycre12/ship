@@ -3,10 +3,25 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/aquaroute/loginForm.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/PanelPrinter.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/aquaroute/AquaRoute.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/bookVoyage.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/aquaroute/registrationForm.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminDashboard.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/aquaroute/forgotpass.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/changePass.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/aquaroute/loginForm.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/passwordHasher.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/createUserForm.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/createVoyageForm.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/accDetails.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminAccRecovery.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/Session.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/UserDashboard.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/user/userAccRec.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/adminUsers.java</file>
             <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/config/dbConnect.java</file>
+            <file>file:/C:/Users/Keycee%20Bolambot/Documents/AquaRoute/src/admin/individualprinting.java</file>
         </group>
     </open-files>
 </project-private>
